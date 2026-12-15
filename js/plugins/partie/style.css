@@ -1,0 +1,170 @@
+/* Greffon « partie » : régie (l'animateur) et projection (la salle).
+   Daltonisme : un groupe = une FORME et un NOM ; la bonne réponse = « ✓ bonne réponse » écrit + bordure épaisse ;
+   une mauvaise = bordure en tirets. La couleur ne vient qu'en renfort. Jetons de couleur : css/app.css. */
+
+.pt-page { max-width: 1180px; display: grid; gap: 16px; }
+.pt-lead { max-width: 70ch; margin: 0; }
+.pt-note { color: var(--muted); font-size: 15px; margin: 0; }
+.pt-alerte { border: 2px solid var(--ink); border-left-width: 8px; border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+
+/* formes des groupes */
+.pt-forme { flex: none; fill: var(--c); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.pt-groupe { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pt-groupes { display: inline-flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+
+/* préparation */
+.pt-champ { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 10px; background: var(--surface); }
+.pt-champ legend { font-weight: 700; padding: 0 6px; }
+.pt-nombres { display: flex; flex-wrap: wrap; gap: 6px; }
+.pt-nombres .btn { min-width: 44px; }
+.pt-apercu { margin: 0; }
+.pt-radio { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; cursor: pointer; }
+.pt-radio input { margin-top: 5px; width: 18px; height: 18px; }
+.pt-remarques { border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px; }
+.pt-remarques ul { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
+
+/* régie */
+.pt-entete { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: end; }
+.pt-entete h1 { margin: 0; font-size: clamp(24px, 3.4vw, 34px); }
+.pt-sous { margin: 2px 0 0; color: var(--muted); }
+.pt-code { font-family: var(--mono); color: var(--ink); letter-spacing: .12em; }
+.pt-actions { flex-wrap: wrap; gap: 8px; }
+.pt-fin-partie { border: 2px solid var(--ink); border-radius: 10px; padding: 10px 14px; background: var(--surface); margin: 0; }
+.pt-pistes { display: grid; gap: 14px; }
+.pt-pistes.plusieurs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.pt-piste { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 14px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.pt-piste-tete { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.pt-num { font-family: var(--mono); color: var(--muted); }
+.pt-etiquettes { display: inline-flex; gap: 6px; margin-left: auto; }
+.pt-etiquette { border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; font-size: 13px; color: var(--muted); }
+.pt-texte summary { cursor: pointer; color: var(--muted); }
+.pt-texte .prose { font-size: 16px; margin-top: 6px; }
+.pt-commandes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pt-sans-vote, .pt-issues { flex-basis: 100%; }
+.pt-sans-vote summary { cursor: pointer; color: var(--muted); }
+.pt-sans-vote .row, .pt-issues .row { flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pt-issues p { margin: 0; font-size: 15px; }
+.pt-fin { margin: 0; border-left: 4px solid var(--ink); padding: 4px 10px; }
+
+/* saisie des votes */
+.pt-tour { margin: 0; }
+.pt-table-wrap { overflow-x: auto; }
+.pt-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.pt-table th, .pt-table td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: center; vertical-align: middle; }
+.pt-table th[scope="row"] { text-align: left; }
+.pt-table thead th { font-weight: 500; max-width: 16ch; }
+.pt-choix-court { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 16ch; margin: 0 auto; }
+.pt-lettre { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; border: 2px solid var(--ink); border-radius: 6px; font-weight: 700; font-family: var(--sans); }
+.pt-case { width: 44px; height: 44px; border: 2px dashed var(--line); border-radius: 8px; background: var(--surface); font-size: 22px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.pt-case.on { border: 3px solid var(--ink); background: var(--sunk); }
+.pt-case:focus-visible, .pt-compteur input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pt-compteur { display: inline-flex; gap: 4px; align-items: center; }
+.pt-compteur input { width: 3.6em; text-align: center; font-size: 16px; padding: 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+
+/* résultats (régie et salle) */
+.pt-resultats { display: grid; gap: 10px; }
+.pt-conseil { margin: 0; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 8px 12px; background: var(--surface); }
+.pt-taux { margin: 0; font-size: 1.2em; }
+.pt-bascule { margin: 0; font-weight: 500; }
+.pt-seuil { margin: 0; border: 3px solid var(--ink); border-radius: 10px; padding: 8px 12px; font-weight: 700; background: var(--surface); }
+.pt-barres { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pt-barre { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 6px; background: var(--surface); }
+.pt-barre.juste { border: 3px solid var(--ink); }
+.pt-barre.faux { border-style: dashed; }
+.pt-barre-tete { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pt-barre-texte { flex: 1 1 12ch; }
+.pt-marque { font-weight: 700; border: 2px solid var(--ink); border-radius: 999px; padding: 0 10px; font-size: .85em; }
+.pt-jauge { position: relative; height: 1.6em; border-radius: 6px; background: var(--sunk); overflow: hidden; }
+.pt-jauge::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--accent); opacity: .55; transition: width .5s ease; }
+.pt-jauge.avant::before { background: repeating-linear-gradient(45deg, var(--muted) 0 6px, transparent 6px 12px); opacity: .5; }
+.pt-jauge span { position: relative; padding: 0 8px; line-height: 1.6em; font-weight: 600; font-size: .9em; }
+.pt-qui { font-size: .9em; }
+.pt-pourquoi { margin: 0; font-size: .95em; }
+.pt-cache { border: 2px dashed var(--ink); border-radius: 10px; padding: 10px 14px; }
+.pt-cache p { margin: 0; }
+.pt-debat-regie { display: grid; gap: 8px; justify-items: start; }
+.pt-debat-regie p { margin: 0; }
+.pt-indice { border-left: 4px solid var(--ink); padding-left: 10px; }
+.pt-egalite { border: 2px solid var(--ink); border-radius: 10px; padding: 10px 14px; display: grid; gap: 8px; }
+.pt-egalite p { margin: 0; }
+.pt-egalite .row { flex-wrap: wrap; gap: 6px; }
+.pt-bilan { display: grid; gap: 10px; }
+.pt-bilan p { margin: 0; }
+.pt-md { white-space: pre-wrap; font-family: var(--mono); font-size: 13px; max-height: 45vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: var(--surface); margin: 0; }
+
+/* projection : lisible du fond de la salle */
+html.pt-projette body { background: var(--paper); }
+.pt-projection { min-height: 100vh; padding: 18px clamp(16px, 3vw, 40px) 28px; display: grid; grid-template-rows: auto 1fr; gap: 14px; font-size: clamp(20px, 2.1vw, 34px); }
+.pt-attente { place-items: center; font-size: clamp(22px, 3vw, 40px); }
+.pt-proj-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pt-proj-titre { font-family: var(--display); font-weight: 700; font-size: .9em; color: var(--muted); }
+.pt-proj-pistes { display: grid; gap: 18px; align-items: start; }
+.pt-proj-pistes.n2 { grid-template-columns: 1fr 1fr; font-size: .8em; }
+.pt-proj-pistes.n3, .pt-proj-pistes.n4 { grid-template-columns: repeat(2, 1fr); font-size: .66em; }
+.pt-proj-pistes[class*="n5"], .pt-proj-pistes[class*="n6"], .pt-proj-pistes[class*="n7"], .pt-proj-pistes[class*="n8"] { grid-template-columns: repeat(3, 1fr); font-size: .56em; }
+.pt-proj-piste { display: grid; gap: .6em; align-content: start; min-width: 0; }
+.pt-proj-pistes:not(.n1) .pt-proj-piste { border: 2px solid var(--line); border-radius: 14px; padding: .6em .8em; }
+.pt-proj-groupes { font-size: .85em; }
+.pt-proj-h { margin: 0; font-family: var(--display); font-size: 1.3em; }
+.pt-proj-image img { max-height: 38vh; max-width: 100%; border-radius: 10px; display: block; margin: 0 auto; }
+.pt-proj-texte .prose { font-size: 1em; max-width: 60ch; line-height: 1.45; margin: 0; }
+.pt-proj-texte .prose p { margin: 0 0 .5em; }
+.pt-proj-choix { list-style: none; margin: 0; padding: 0; display: grid; gap: .4em; }
+.pt-proj-choix li { display: flex; gap: .5em; align-items: baseline; border: 2px solid var(--line); border-radius: 12px; padding: .3em .6em; background: var(--surface); }
+.pt-proj-bandeau { margin: 0; border: 3px solid var(--ink); border-radius: 12px; padding: .35em .7em; background: var(--surface); }
+.pt-proj-fin { margin: 0; font-family: var(--display); font-size: 1.4em; }
+.pt-proj-debat { display: grid; gap: .6em; }
+.pt-projection .pt-resultats { font-size: 1em; }
+.pt-projection .pt-jauge { height: 1.5em; }
+
+@media (prefers-reduced-motion: reduce) { .pt-jauge::before { transition: none; } }
+@media (max-width: 720px) { .pt-proj-pistes.n2, .pt-proj-pistes.n3, .pt-proj-pistes.n4 { grid-template-columns: 1fr; } }
+
+/* manettes : un joueur vote lui-même (onglet, plus tard téléphone). Mobile d'abord, boutons larges. */
+.pt-rejoindre { margin: 0; color: var(--muted); font-size: 15px; }
+.pt-proj-salle { margin-left: auto; margin-right: 12px; font-family: var(--mono); color: var(--muted); }
+.pt-manette { max-width: 640px; }
+.pt-manette-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--line); padding-bottom: 10px; font-size: 18px; }
+.pt-manette-h { margin: 0; font-size: clamp(22px, 5vw, 30px); }
+.pt-code-form { display: grid; gap: 10px; max-width: 360px; }
+.pt-code-champ { font-family: var(--mono); font-size: 32px; letter-spacing: .25em; text-transform: uppercase; padding: 8px 12px;
+  border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.pt-attente-joueur { font-size: 20px; margin: 0; }
+.pt-choix-groupe { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.pt-gros { display: flex; align-items: center; gap: 10px; min-height: 64px; font-size: 18px; justify-content: flex-start; }
+.pt-consigne { margin: 0; font-size: 18px; }
+.pt-boutons-vote { display: grid; gap: 10px; }
+.pt-vote { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; text-align: left; min-height: 64px;
+  padding: 10px 14px; border: 2px dashed var(--line); border-radius: 12px; background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 18px; cursor: pointer; }
+.pt-vote.on { border: 4px solid var(--ink); background: var(--sunk); }
+.pt-vote:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pt-vote-marque { grid-column: 2; font-weight: 700; font-size: 15px; }
+.pt-mon-vote { margin: 0; font-size: 18px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.pt-verdict { border-radius: 8px; padding: 2px 10px; font-weight: 700; }
+.pt-verdict.juste { border: 3px solid var(--ink); }
+.pt-verdict.faux { border: 2px dashed var(--ink); }
+
+/* en ligne : relais, statut, QR code pour rejoindre */
+.pt-relais { display: grid; gap: 4px; font-weight: 600; }
+.pt-relais input { font: inherit; font-weight: 400; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); max-width: 420px; }
+.pt-statut { font-weight: 600; }
+.pt-statut.coupe, .pt-statut.fermee { text-decoration: underline wavy; }
+.pt-qr { display: block; background: #fff; padding: 6px; border-radius: 8px; }
+.pt-proj-rejoindre { display: flex; align-items: center; gap: 24px; margin: 0 auto 12px; padding: 14px 22px; border: 2px solid var(--ink);
+  border-radius: 14px; background: var(--surface); width: fit-content; font-size: clamp(18px, 2.2vw, 28px); }
+.pt-proj-rejoindre p { margin: 0; line-height: 1.35; }
+.pt-code-grand { font-family: var(--mono); font-size: 1.6em; letter-spacing: .18em; }
+
+/* porte d'entrée « Jouer en partie » */
+.pt-parties h1 { margin: 0; }
+.pt-portes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: start; }
+.pt-porte { border: 2px solid var(--ink); border-radius: 14px; background: var(--surface); padding: 16px 18px; display: grid; gap: 12px; }
+.pt-porte h2 { margin: 0; font-size: 24px; }
+.pt-livres { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-height: 60vh; overflow: auto; }
+.pt-livres li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--line); }
+.pt-livre-titre { min-width: 0; }
+.pt-code-form { width: 100%; }
+.pt-code-champ { width: 100%; min-width: 0; box-sizing: border-box; }
+.pt-porte { min-width: 0; }

@@ -6,7 +6,7 @@
 //   ensuite réseau d'abord, mais au plus 2,5 s d'attente quand une copie est en cache.
 // Changer VERSION à chaque mise en ligne force le rafraîchissement du cache (les fichiers sont relus sur le
 // réseau en contournant le cache HTTP du navigateur).
-const VERSION = 'lh-v37';
+const VERSION = 'lh-v39';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/fonts.css',
   'js/app.js', 'js/version.js', 'js/lib/preact-htm.js', 'js/lib/cytoscape.min.js', 'js/lib/fflate.js', 'js/lib/d3.min.js', 'js/lib/dagre.min.js', 'js/lib/cytoscape-dagre.min.js',
@@ -32,6 +32,7 @@ const SHELL = [
   'js/plugins/accessibilite/core.js', 'js/plugins/accessibilite/index.js', 'js/plugins/accessibilite/style.css',
   'js/plugins/inventaire/core.js', 'js/plugins/inventaire/index.js', 'js/plugins/inventaire/cartes.js', 'js/plugins/inventaire/trophee.js', 'js/plugins/inventaire/style.css',
   'js/plugins/minuteur/core.js', 'js/plugins/minuteur/index.js', 'js/plugins/minuteur/style.css',
+  'js/plugins/partie/core.js', 'js/plugins/partie/index.js', 'js/plugins/partie/style.css',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'adventures/index.json',
 ];
@@ -103,6 +104,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (COMPAGNONS.some(p => url.pathname.startsWith(p))) return;
+  // Relais du mode partie en ligne (serveur/relais-partie.mjs) : flux en direct et données vivantes, jamais en cache.
+  if (url.pathname.includes('/api/partie/')) return;
   if (url.pathname.includes('/adventures/')) { e.respondWith(networkFirst(e.request, e)); return; }
   e.respondWith(staleWhileRevalidate(e.request, e));
 });

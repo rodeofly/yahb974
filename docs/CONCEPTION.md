@@ -182,6 +182,7 @@ Tous sont facultatifs : une aventure qui ne les a pas s'ouvre et se joue comme a
 | [succes](plugins/succes.md) | `achievements: [{id, title, description, secret, when:"end"\|"anytime", ending, cond?}]` | — | magasin local `succes\|<id>`, `stats\|<id>` |
 | [echanges](plugins/echanges.md) | `meta.ifid` (IFID Twine réutilisé à l'export) | — | — |
 | [partage](plugins/partage.md) | aucun champ ; lien `#/importer/<jeton>` (JSON compressé, en-tête versionné + CRC-32) | — | — |
+| [partie](plugins/partie.md) | `rules.partie: {decision, revelation, seuil, debat}` ; `sections[n].partie: {decision:"commun"\|"separes", type?, revelation:"immediate"\|"apres-debat", indice?, debat?, seuil?:{taux, message}}` ; choix : `juste`, `pourquoi` | — | hors partie de lecture : `yahb-partie\|<salle>` (stockage local de la régie) |
 | [accessibilite](plugins/accessibilite.md) | aucun champ ; préférences du lecteur (`lh.a11y`) | — | — |
 
 ### Publication d'une aventure

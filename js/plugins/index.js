@@ -32,3 +32,5 @@ import './accessibilite/index.js';
 import './inventaire/index.js';
 
 import './minuteur/index.js';
+
+import './partie/index.js'; // [partie]

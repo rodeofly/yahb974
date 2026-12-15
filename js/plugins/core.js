@@ -25,3 +25,5 @@ import './echanges/core.js';
 import './inventaire/core.js';
 
 import './minuteur/core.js';
+
+import './partie/core.js'; // [partie]

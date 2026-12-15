@@ -36,6 +36,7 @@ version imprimable A4 / A5 (illustrations allégées par défaut : un PDF de que
 | [Succès](docs/plugins/succes.md) | succès à débloquer, progression dans la bibliothèque, statistiques pour l'auteur |
 | [Échanges](docs/plugins/echanges.md) | export Twine et ink, import Twine, fusion de deux aventures (co-écriture) |
 | [Partage](docs/plugins/partage.md) | lien, « lien magique », QR code projetable en classe, fichier |
+| [Partie](docs/plugins/partie.md) | jouer un livre avec une salle : groupes, vote, débat et revote, bascule, chemins communs ou séparés, régie + projection sans réseau, manettes des joueurs, et en ligne avec le relais facultatif `serveur/relais-partie.mjs` (téléphones, QR code) ; conception d'ensemble dans [docs/PARTIE.md](docs/PARTIE.md) |
 | [Accessibilité](docs/plugins/accessibilite.md) | polices Atkinson Hyperlegible et OpenDyslexic, interlignage, très contrasté, guide de lecture |
 
 ## Lancer l'application
