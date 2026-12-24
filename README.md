@@ -101,9 +101,9 @@ js/ui/      interface Preact + htm (sans compilation) et registres des greffons 
 js/plugins/ greffons : un dossier par fonctionnalité (core.js moteur, index.js interface)
 js/lib/     bibliothèques incluses : preact-htm, cytoscape, d3, dagre, fflate, KaTeX, qrcode-generator
 adventures/ aventures publiées avec le site, en rayons : Séances pros (livres du maître, Les Matins de Gondoukstra),
-            les livres d'Ibrahim (Mission neurones, Le Trésor de La Buse 1-4), le sentier (Les sentiers de La Réunion),
             démonstrations (La Tour de Brume ; Le Phare des Nombres, tous les greffons)
-ile-des-parcours/ l'appli 3D de La Réunion, télé du livre des sentiers (copie publiée ; sources dans le projet Ibrahim)
+ile-des-parcours/ l'appli 3D de La Réunion, télé du livre des sentiers (copie publiée ; sources dans le projet Ibrahim ;
+            le livre lui-même n'est plus publié ici depuis le 24/12/2026)
 vendor/     paquet zefor (défis intégrés : brume, labyrinthe, Pezali), code propriétaire publié avec le site
 tests/      tests du moteur et des greffons
 tools/      graphe-vers-aventure.py : convertit un livre-jeu analysé (paragraphes + renvois) en .lhz
